@@ -1,5 +1,7 @@
 # unextend
 
+[![CI](https://github.com/spenserblack/go-regexp-unextend/actions/workflows/ci.yml/badge.svg)](https://github.com/spenserblack/go-regexp-unextend/actions/workflows/ci.yml)
+
 ## Description
 
 Go currently does not support the [`x` flag][x-flag], which enables extended syntax.
