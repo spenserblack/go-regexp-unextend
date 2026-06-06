@@ -27,6 +27,17 @@ func TestUnextend(t *testing.T) {
 				   |123`,
 			want: `abc|123`,
 		},
+		{
+			name: "Escaped comments are retained",
+			expr: `\# This comment is escaped`,
+			// NOTE The `#` is escaped, but the spaces are not
+			want: `\#Thiscommentisescaped`,
+		},
+		{
+			name: "Spaces in brackets are kept",
+			expr: ` [ ] `,
+			want: `[ ]`,
+		},
 	}
 
 	for _, tt := range tests {
