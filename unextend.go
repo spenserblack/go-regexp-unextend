@@ -15,6 +15,8 @@ func Unextend(expr string) string {
 	inBrackets := false
 	isEscaped := false
 	next, stop := iter.Pull(runeIter(expr))
+	defer stop()
+
 	for {
 		r, ok := next()
 		if !ok {
@@ -36,7 +38,6 @@ func Unextend(expr string) string {
 		isEscaped = r == '\\'
 		b.WriteRune(r)
 	}
-	defer stop()
 
 	return b.String()
 }
